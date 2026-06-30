@@ -1,0 +1,72 @@
+{
+  "description": "Prompts to verify SKILL.md routing logic sends each request to the correct sub-command. Not an automated assertion suite -- intended to be read by a human or by Claude while testing routing, and checked against the 'Routing Logic' table in SKILL.md.",
+  "cases": [
+    {
+      "subcommand": "nowcasting",
+      "script": "skills/nowcasting.py",
+      "prompts": [
+        "/macro nowcasting",
+        "Give me a state-of-the-economy summary",
+        "How's the US economy doing right now?",
+        "Show me a dashboard of GDP, CPI, and unemployment",
+        "Nowcast current GDP growth for me",
+        "Is the economy heating up or cooling down?"
+      ]
+    },
+    {
+      "subcommand": "yield-curve",
+      "script": "skills/yield_curve.py",
+      "prompts": [
+        "/macro yield-curve",
+        "Is the yield curve inverted right now?",
+        "What's the 10y-2y Treasury spread?",
+        "Plot the Treasury yield curve over time",
+        "What's the probability of a recession in the next year based on the curve?",
+        "Show me how Treasury rates have moved across maturities"
+      ]
+    },
+    {
+      "subcommand": "inflation",
+      "script": "skills/inflation.py",
+      "prompts": [
+        "/macro inflation",
+        "Break down what's driving inflation right now",
+        "Compare core and headline CPI",
+        "What does the PCE deflator look like vs CPI?",
+        "Show me a waterfall chart of inflation contributors",
+        "What's trimmed-mean CPI saying about underlying inflation?"
+      ]
+    },
+    {
+      "subcommand": "cross-country",
+      "script": "skills/cross_country.py",
+      "prompts": [
+        "/macro cross-country",
+        "Compare GDP per capita across the US, Germany, and Japan",
+        "How does China's debt-to-GDP compare to the US?",
+        "Show me PPP-adjusted GDP for G7 countries",
+        "Which country has grown fastest since 2000?"
+      ]
+    },
+    {
+      "subcommand": "event-study",
+      "script": "skills/event_study.py",
+      "prompts": [
+        "/macro event-study --date 2024-09-18",
+        "What happened in markets after the September 2024 Fed meeting?",
+        "Estimate the policy surprise from the last FOMC decision",
+        "Show me how stocks, bonds, and gold reacted around the rate cut announcement",
+        "Was the March 2023 Fed meeting a hawkish or dovish surprise?"
+      ]
+    },
+    {
+      "subcommand": "ambiguous (multi-route)",
+      "script": null,
+      "prompts": [
+        "How's the economy doing and is a recession coming?",
+        "Give me a full macro picture: growth, inflation, and recession risk"
+      ],
+      "note": "Should trigger more than one sub-command per the SKILL.md routing logic (e.g. nowcasting + yield-curve)."
+    }
+  ]
+}
